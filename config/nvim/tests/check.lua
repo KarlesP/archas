@@ -21,6 +21,19 @@ for _, label in ipairs({ "save as", "exit" }) do
     check("reminder line lacks: " .. label, vim.o.tabline:find(label, 1, true) ~= nil)
 end
 
+-- key list pop-up
+local hints = require("archas.hints")
+check("key map missing: <leader>?", has_normal_map("<leader>?"))
+local key_list = table.concat(hints.key_list_lines(), "\n")
+for _, text in ipairs({ "Save as", "Space q", "Marked files" }) do
+    check("key list lacks: " .. text, key_list:find(text, 1, true) ~= nil)
+end
+local windows_before = #vim.api.nvim_list_wins()
+local key_window = hints.show_keys()
+check("key list did not open a floating window", vim.api.nvim_win_get_config(key_window).relative == "editor")
+vim.api.nvim_feedkeys("q", "mx", false)
+check("q did not close the key list", #vim.api.nvim_list_wins() == windows_before)
+
 -- save, then save as, write real files
 local saved = vim.fn.tempname() .. ".txt"
 vim.cmd.edit(saved)

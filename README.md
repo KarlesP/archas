@@ -93,6 +93,7 @@ The theme is [Tokyo Night](https://github.com/folke/tokyonight.nvim) in its "nig
 
 | Keys | Action |
 |---|---|
+| Space ? | Show the key list in a pop-up (q closes it) |
 | Space n | New file |
 | Space w | Save (`:w`) |
 | Space W | Save as (`:saveas name`) |
