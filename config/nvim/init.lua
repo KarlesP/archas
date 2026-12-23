@@ -6,5 +6,6 @@ require("archas.plugins")
 require("archas.lsp")
 require("archas.templates")
 require("archas.projects")
-
-vim.cmd.colorscheme("archas")
+require("archas.hints")
+-- The colour scheme (Tokyo Night, "night" style) is set in plugins.lua.
+-- For the ARCHAS forest palette instead: :colorscheme archas

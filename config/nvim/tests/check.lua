@@ -13,7 +13,10 @@ for _, keys in ipairs({ "<leader>pv", "<leader>pf", "<leader>ps", "<leader>a", "
     check("key map missing: " .. keys, has_normal_map(keys))
 end
 
-check("colour scheme not loaded", vim.g.colors_name == "archas")
+check("colour scheme not loaded", vim.g.colors_name == "tokyonight-night")
+check("key map missing: <leader>n", has_normal_map("<leader>n"))
+check("key reminder line not shown", vim.o.showtabline == 2 and vim.o.tabline:find("new file", 1, true) ~= nil)
+check("file icons not available", pcall(require, "nvim-web-devicons"))
 
 local templates = require("archas.templates")
 local filled = templates.fill_placeholders({ "# {{name}}", "{{date}}", "plain" }, "50%_done", "2026-01-02")

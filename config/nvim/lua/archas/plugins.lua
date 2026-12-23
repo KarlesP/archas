@@ -39,7 +39,20 @@ local function setup_harpoon()
 end
 
 require("lazy").setup({
-    { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" }, config = setup_telescope },
+    {
+        "folke/tokyonight.nvim",
+        lazy = false,
+        priority = 1000, -- before the other plugins, so they pick up its colours
+        config = function()
+            vim.cmd.colorscheme("tokyonight-night")
+        end,
+    },
+    {
+        "nvim-telescope/telescope.nvim",
+        -- devicons: file-type icons, drawn with the terminal's Nerd Font
+        dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
+        config = setup_telescope,
+    },
     { "ThePrimeagen/harpoon", branch = "harpoon2", dependencies = { "nvim-lua/plenary.nvim" }, config = setup_harpoon },
     {
         "mbbill/undotree",

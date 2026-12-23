@@ -5,6 +5,14 @@ local map = vim.keymap.set
 
 map("n", "<leader>pv", vim.cmd.Ex, { desc = "File explorer" })
 
+local function new_file()
+    vim.ui.input({ prompt = "New file: ", completion = "file" }, function(path)
+        if not path or path == "" then return end
+        vim.cmd.edit(vim.fn.fnameescape(path))
+    end)
+end
+map("n", "<leader>n", new_file, { desc = "New file" })
+
 -- move the selected lines up and down, keeping indentation
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
