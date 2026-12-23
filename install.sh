@@ -121,6 +121,8 @@ install_drivers() {
     return
   fi
   install_microcode
+  # pciutils provides lspci; without it the NVIDIA check below would quietly answer "no"
+  install_packages pciutils
   if has_nvidia_gpu; then install_nvidia_drivers; return; fi
   install_packages mesa ollama
 }
