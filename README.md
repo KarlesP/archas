@@ -87,13 +87,16 @@ Not covered by the script: Secure Boot (enrol keys yourself with `sbctl`), USB d
 
 The config lives in `config/nvim`. Its key maps and plugin choice follow [ThePrimeagen's setup](https://github.com/ThePrimeagen/init.lua): Telescope, Harpoon, undotree, fugitive and vim-be-good, with plugin versions pinned in `lazy-lock.json`. Language servers use Neovim's built-in client: Rust, Lua, Python, TypeScript, Go, Zig and Bash.
 
-Leader is Space. The top line of Neovim always shows the keys for starting work: new file, open file, browse, search, new project, all keys.
+Leader is Space. The top line of Neovim always shows the keys for starting work: new file, open file, save, save as, exit, browse, search, new project, all keys.
 
 The theme is [Tokyo Night](https://github.com/folke/tokyonight.nvim) in its "night" style, with file icons drawn by the terminal's Nerd Font (JetBrainsMono Nerd Font). For the ARCHAS forest palette instead, run `:colorscheme archas`.
 
 | Keys | Action |
 |---|---|
 | Space n | New file |
+| Space w | Save (`:w`) |
+| Space W | Save as (`:saveas name`) |
+| Space q | Exit (`:q`); asks first if there are unsaved changes. `:q!` exits without saving |
 | Space p v | File explorer |
 | Space p f, Ctrl + P | Find files, find files tracked by git |
 | Space p s, Space p w s | Search text in the project, search the word under the cursor |

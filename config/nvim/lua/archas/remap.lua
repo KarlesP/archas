@@ -13,6 +13,17 @@ local function new_file()
 end
 map("n", "<leader>n", new_file, { desc = "New file" })
 
+local function save_as()
+    vim.ui.input({ prompt = "Save as: ", default = vim.fn.expand("%"), completion = "file" }, function(path)
+        if not path or path == "" then return end
+        vim.cmd.saveas(vim.fn.fnameescape(path))
+    end)
+end
+map("n", "<leader>w", vim.cmd.write, { desc = "Save (same as :w)" })
+map("n", "<leader>W", save_as, { desc = "Save as (same as :saveas name)" })
+-- confirm: asks to save instead of refusing when there are unsaved changes
+map("n", "<leader>q", "<cmd>confirm quit<CR>", { desc = "Exit (same as :q)" })
+
 -- move the selected lines up and down, keeping indentation
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })

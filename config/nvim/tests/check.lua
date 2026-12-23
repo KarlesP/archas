@@ -14,8 +14,23 @@ for _, keys in ipairs({ "<leader>pv", "<leader>pf", "<leader>ps", "<leader>a", "
 end
 
 check("colour scheme not loaded", vim.g.colors_name == "tokyonight-night")
-check("key map missing: <leader>n", has_normal_map("<leader>n"))
-check("key reminder line not shown", vim.o.showtabline == 2 and vim.o.tabline:find("new file", 1, true) ~= nil)
+for _, keys in ipairs({ "<leader>n", "<leader>w", "<leader>W", "<leader>q" }) do
+    check("key map missing: " .. keys, has_normal_map(keys))
+end
+for _, label in ipairs({ "save as", "exit" }) do
+    check("reminder line lacks: " .. label, vim.o.tabline:find(label, 1, true) ~= nil)
+end
+
+-- save, then save as, write real files
+local saved = vim.fn.tempname() .. ".txt"
+vim.cmd.edit(saved)
+vim.api.nvim_buf_set_lines(0, 0, -1, false, { "kept" })
+vim.api.nvim_feedkeys(vim.keycode("<Space>w"), "mx", false) -- m: use key maps, x: run now
+check("<leader>w did not write the file", vim.fn.readfile(saved)[1] == "kept")
+local copy = vim.fn.tempname() .. "-copy.txt"
+vim.cmd.saveas(vim.fn.fnameescape(copy))
+check("save as did not write the new file", vim.fn.filereadable(copy) == 1)
+check("key reminder line not shown", vim.o.showtabline == 2 and vim.o.tabline:find("Space +", 1, true) ~= nil)
 check("file icons not available", pcall(require, "nvim-web-devicons"))
 
 local templates = require("archas.templates")
