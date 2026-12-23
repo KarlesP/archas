@@ -45,7 +45,7 @@ Install Arch with `archinstall` and these choices. Disk encryption can only be c
 |---|---|
 | Desktop | Hyprland, Waybar, Ghostty, fuzzel, mako, hyprlock, hypridle, greetd with tuigreet |
 | Drivers | NVIDIA (`nvidia-open-dkms`) on real hardware, `open-vm-tools` and Mesa in a VMware guest, CPU microcode |
-| Development | git, GitHub CLI, Rust (rustup), Node.js, Python, uv, Go, Zig, Docker, Terraform, AWS and Azure CLIs, Neovim, nano, opencode, Claude Code |
+| Development | git, GitHub CLI, Rust (rustup), Node.js, Python, uv, Go, Zig, Docker, Terraform, AWS and Azure CLIs, Neovim (configured, see below), nano, opencode, Claude Code |
 | Applications | Zen Browser, VS Code, Obsidian, Firefox, Thunderbird, Bitwarden, Steam, VLC, OBS Studio, Proton VPN |
 | Built from source | WordCraft, GridCraft and DeckCraft, each with a launcher entry |
 | Branding | OS name ARCHAS, Plymouth boot splash with the logo, matching colours across bar, terminal, menu and notifications |
@@ -82,6 +82,36 @@ Not covered by the script: Secure Boot (enrol keys yourself with `sbctl`), USB d
 | Super + Ctrl + L | Lock |
 | Super + Shift + S | Screenshot a region to the clipboard |
 | Alt + Shift | Switch keyboard layout (us, gr) |
+
+## Neovim
+
+The config lives in `config/nvim`. Its key maps and plugin choice follow [ThePrimeagen's setup](https://github.com/ThePrimeagen/init.lua): Telescope, Harpoon, undotree, fugitive and vim-be-good, with plugin versions pinned in `lazy-lock.json`. Language servers use Neovim's built-in client: Rust, Lua, Python, TypeScript, Go, Zig and Bash.
+
+Leader is Space.
+
+| Keys | Action |
+|---|---|
+| Space p v | File explorer |
+| Space p f, Ctrl + P | Find files, find files tracked by git |
+| Space p s, Space p w s | Search text in the project, search the word under the cursor |
+| Space p k | Search all key maps |
+| Space a, Ctrl + E | Harpoon: mark file, open the list |
+| Ctrl + H, T, N, S | Harpoon: jump to marked file 1 to 4 |
+| Space u | Undo history |
+| Space g s | Git status |
+| Space y, Space p | Copy to the system clipboard, paste over a selection without losing the copy |
+| Space s | Replace the word under the cursor everywhere |
+| Space x | Make the file executable |
+| J, K (visual) | Move the selected lines down, up |
+| g d, K, g r n, g r a | Go to definition, hover, rename, code action |
+| Space f | Format the file |
+| Space p n | New project from a template |
+
+**File templates.** A new `.sh`, `.py`, `.go`, `.html` or `.md` file starts from `config/nvim/templates/skeleton.<extension>`. Add your own by dropping a file there; `{{name}}` and `{{date}}` are filled in.
+
+**Project templates.** Space p n (or `:NewProject`) lists the [cookiecutter](https://cookiecutter.readthedocs.io) templates in `config/nvim/cookiecutters` and creates a project from the one you pick. Shipped: `rust-cli` and `python-cli`, each with a test and lint settings. Add your own by dropping a cookiecutter folder there.
+
+`:VimBeGood` starts a game for practising motions.
 
 ## Commands
 

@@ -37,6 +37,12 @@ readonly DEV_PACKAGES=(
   pkgconf fontconfig libxkbcommon gtk3
 )
 
+# Neovim: search tools for Telescope, the project generator, and language servers (rust-analyzer comes from rustup)
+readonly NEOVIM_PACKAGES=(
+  ripgrep fd python-cookiecutter
+  lua-language-server pyright typescript-language-server gopls zls bash-language-server
+)
+
 readonly APP_PACKAGES=(
   code obsidian firefox thunderbird steam vlc obs-studio bitwarden
   proton-vpn-gtk-app
@@ -133,7 +139,17 @@ install_zen_browser() {
   paru -S --needed --noconfirm zen-browser-bin
 }
 
-install_rust() { rustup default stable; }
+install_rust() {
+  rustup default stable
+  rustup component add rust-analyzer
+}
+
+install_neovim_plugins() {
+  # "restore" installs the plugin versions pinned in lazy-lock.json, not whatever is newest
+  if ! nvim --headless '+Lazy! restore' +qa; then
+    warn 'Neovim plugins were not installed; start nvim with a network connection to retry'
+  fi
+}
 
 install_claude_code() {
   command -v claude >/dev/null && return
@@ -414,7 +430,7 @@ main() {
   log 'updating system';        enable_multilib; sudo pacman -Syu --noconfirm
   log 'drivers';                install_drivers
   log 'desktop';                install_packages "${DESKTOP_PACKAGES[@]}"
-  log 'developer tools';        install_packages "${DEV_PACKAGES[@]}"
+  log 'developer tools';        install_packages "${DEV_PACKAGES[@]}" "${NEOVIM_PACKAGES[@]}"
   log 'applications';           install_packages "${APP_PACKAGES[@]}"
   log 'rust toolchain';         install_rust
   log 'AUR helper and Zen';     install_paru; install_zen_browser
@@ -422,6 +438,7 @@ main() {
   log 'security baseline';      harden_system
   log 'OS name and boot splash'; set_os_name; remove_arch_branding; install_boot_splash
   log 'login and Hyprland';     configure_login; install_dotfiles
+  log 'Neovim plugins';         install_neovim_plugins
   log 'WordCraft, GridCraft, DeckCraft (from source)'; install_craft_apps
   log 'cleanup';                cleanup_after_install
   print_summary
