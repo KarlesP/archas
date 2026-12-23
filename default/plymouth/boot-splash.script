@@ -1,0 +1,44 @@
+# ARCHAS boot splash: logo.png centred on a flat background, name underneath.
+# To rebrand, replace logo.png (square, transparent) and the name below.
+
+Window.SetBackgroundTopColor(0.063, 0.086, 0.059);    # #10160f, near-black forest green
+Window.SetBackgroundBottomColor(0.063, 0.086, 0.059);
+
+# logo scaled to 40% of the screen height, so it looks the same on any monitor
+logo.size = Window.GetHeight() * 0.4;
+logo.image = Image("logo.png").Scale(logo.size, logo.size);
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.size / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.size / 2 - 20);
+
+fun centre_below_logo(sprite, image, offset) {
+  sprite.SetImage(image);
+  sprite.SetX(Window.GetWidth() / 2 - image.GetWidth() / 2);
+  sprite.SetY(logo.sprite.GetY() + logo.size + offset);
+  sprite.SetOpacity(1);
+}
+
+name.sprite = Sprite();
+centre_below_logo(name.sprite, Image.Text("A R C H A S", 0.925, 0.890, 0.784, 1, "Sans Bold 16"), 28);
+
+# Disk-encryption passphrase prompt. Without these callbacks the prompt is
+# invisible and an encrypted system looks frozen at boot.
+prompt.sprite = Sprite();
+bullets.sprite = Sprite();
+
+fun show_password_prompt(prompt_text, bullet_count) {
+  mask = " ";
+  for (index = 0; index < bullet_count; index++) {
+    mask += "*";
+  }
+  centre_below_logo(prompt.sprite, Image.Text(prompt_text, 0.925, 0.890, 0.784), 84);
+  centre_below_logo(bullets.sprite, Image.Text(mask, 0.925, 0.890, 0.784), 118);
+}
+
+fun hide_password_prompt() {
+  prompt.sprite.SetOpacity(0);
+  bullets.sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(show_password_prompt);
+Plymouth.SetDisplayNormalFunction(hide_password_prompt);

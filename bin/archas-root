@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Lock or unlock password login for the root account.
+# Usage: sudo archas-root lock | unlock | status
+set -euo pipefail
+
+fail() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
+
+show_status() {
+  # second field of `passwd --status`: L locked, P password set, NP no password
+  case "$(passwd --status root | awk '{print $2}')" in
+    L) printf 'root: locked\n' ;;
+    P) printf 'root: unlocked (password set)\n' ;;
+    *) printf 'root: no password\n' ;;
+  esac
+}
+
+lock_root() {
+  # Coming through sudo as a normal user proves a working admin account exists,
+  # so locking root cannot leave the machine without an administrator.
+  [[ -n "${SUDO_USER:-}" && "${SUDO_USER}" != 'root' ]] ||
+    fail 'run this with sudo from your own user, so a working sudo user is proven before root is locked'
+  passwd --lock root >/dev/null
+  show_status
+}
+
+unlock_root() {
+  # Setting a password is what unlocks: `passwd --unlock` refuses an account that never had one.
+  printf 'Set a new root password to unlock the account.\n'
+  passwd root
+  show_status
+}
+
+[[ ${EUID} -eq 0 ]] || fail 'needs root: sudo archas-root lock|unlock|status'
+
+case "${1:-}" in
+  lock) lock_root ;;
+  unlock) unlock_root ;;
+  status) show_status ;;
+  *) fail 'usage: sudo archas-root lock|unlock|status' ;;
+esac

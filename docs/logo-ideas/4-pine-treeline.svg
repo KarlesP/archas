@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <title>Pine treeline inside a ring, one bright star above</title>
+  <defs>
+    <clipPath id="ring-clip"><circle cx="160" cy="160" r="128"/></clipPath>
+    <g id="pine">
+      <polygon points="0,-60 14,-30 -14,-30"/>
+      <polygon points="0,-42 20,-6 -20,-6"/>
+      <polygon points="0,-22 26,22 -26,22"/>
+      <rect x="-3" y="22" width="6" height="40"/>
+    </g>
+  </defs>
+  <g clip-path="url(#ring-clip)" fill="#7aa2f7">
+    <use href="#pine" transform="translate(58,262) scale(0.9)"/>
+    <use href="#pine" transform="translate(96,246) scale(1.25)"/>
+    <use href="#pine" transform="translate(140,266) scale(0.95)"/>
+    <use href="#pine" transform="translate(178,240) scale(1.45)"/>
+    <use href="#pine" transform="translate(222,262) scale(1.05)"/>
+    <use href="#pine" transform="translate(260,268) scale(0.85)"/>
+    <rect x="0" y="282" width="320" height="40"/>
+  </g>
+  <circle cx="160" cy="160" r="128" fill="none" stroke="#7aa2f7" stroke-width="4"/>
+  <path fill="#c0caf5" d="M 160 62 Q 160 92 190 92 Q 160 92 160 122 Q 160 92 130 92 Q 160 92 160 62 Z"/>
+  <g fill="#c0caf5">
+    <circle cx="96" cy="118" r="2.5"/>
+    <circle cx="226" cy="132" r="2.5"/>
+    <circle cx="208" cy="78" r="2"/>
+    <circle cx="112" cy="72" r="2"/>
+    <circle cx="70" cy="160" r="2"/>
+    <circle cx="250" cy="176" r="2"/>
+  </g>
+</svg>

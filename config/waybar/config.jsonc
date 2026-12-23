@@ -1,0 +1,74 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 26,
+  "spacing": 0,
+  "modules-left": ["custom/logo", "hyprland/workspaces", "wlr/taskbar"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "hyprland/language", "pulseaudio", "group/monitor", "battery", "custom/power"],
+
+  "custom/logo": {
+    "format": "\uf1bb",
+    "tooltip-format": "Menu (Super + Space)",
+    "on-click": "fuzzel"
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "active": "\uf111", "default": "\uf10c" },
+    "on-click": "activate",
+    "persistent-workspaces": { "*": 5 }
+  },
+  // Open windows of the current workspace: click focuses, middle click closes.
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 14,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "clock": {
+    "format": "{:%A %H:%M}",
+    "format-alt": "{:%d %B %Y}",
+    "tooltip": false
+  },
+  "tray": { "icon-size": 14, "spacing": 12 },
+  "hyprland/language": { "format": "{short}" },
+  "pulseaudio": {
+    "format": "\uf028 {volume}%",
+    "format-muted": "\uf026 mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "\uf1eb {essid}",
+    "format-ethernet": "\uf0ac wired",
+    "format-disconnected": "\uf071 offline",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "cpu": { "format": "\uf2db {usage}%", "interval": 5 },
+  // Tray: only the icon shows; a click slides network, CPU and RAM out.
+  "group/monitor": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 200,
+      "transition-left-to-right": false,
+      "click-to-reveal": true
+    },
+    "modules": ["custom/monitor", "network", "cpu", "memory"]
+  },
+  "custom/monitor": {
+    "format": "\uf080",
+    "tooltip-format": "Network, CPU, RAM (click)"
+  },
+  "memory": {
+    "format": "\uefc5 {percentage}%",
+    "interval": 5,
+    "tooltip-format": "{used:0.1f} of {total:0.1f} GiB used"
+  },
+  "battery": { "format": "\uf240 {capacity}%" },
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "System menu (Super + Escape)",
+    "on-click": "~/.config/hypr/power-menu.sh"
+  }
+}

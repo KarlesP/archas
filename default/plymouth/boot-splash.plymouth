@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ARCHAS
+Description=ARCHAS logo centred on a flat background.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/boot-splash
+ScriptFile=/usr/share/plymouth/themes/boot-splash/boot-splash.script

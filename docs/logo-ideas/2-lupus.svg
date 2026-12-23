@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <title>Lupus: the Wolf constellation (star positions approximate)</title>
+  <g fill="none" stroke="#7aa2f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="70,225 108,160 152,118 182,160 165,208"/>
+    <polyline points="152,118 218,112 246,62"/>
+    <polyline points="218,112 272,96"/>
+    <polyline points="165,208 128,262"/>
+    <polyline points="70,225 44,270"/>
+  </g>
+  <g fill="#c0caf5">
+    <circle cx="70" cy="225" r="8"/>
+    <circle cx="108" cy="160" r="7"/>
+    <circle cx="152" cy="118" r="6"/>
+    <circle cx="182" cy="160" r="6"/>
+    <circle cx="165" cy="208" r="5"/>
+    <circle cx="218" cy="112" r="6"/>
+    <circle cx="246" cy="62" r="5"/>
+    <circle cx="272" cy="96" r="5"/>
+    <circle cx="128" cy="262" r="5"/>
+    <circle cx="44" cy="270" r="4"/>
+  </g>
+</svg>

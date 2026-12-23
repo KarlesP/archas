@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <title>Rustic stamp badge: pines, mountain and the North Star</title>
+  <defs>
+    <!-- worn-print look: slightly wobbly edges, then small specks knocked out -->
+    <filter id="rustic" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="8" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 11.2" result="specks"/>
+      <feComposite in="rough" in2="specks" operator="in"/>
+    </filter>
+    <clipPath id="scene-clip"><circle cx="320" cy="320" r="268"/></clipPath>
+    <g id="pine">
+      <path d="M0,-100 L16,-70 L8,-70 L26,-38 L14,-38 L36,0 L20,0 L46,40 L26,40 L56,84
+               L-56,84 L-26,40 L-46,40 L-20,0 L-36,0 L-14,-38 L-26,-38 L-8,-70 L-16,-70 Z"/>
+      <rect x="-5" y="84" width="10" height="40"/>
+    </g>
+  </defs>
+
+  <g filter="url(#rustic)">
+    <circle cx="320" cy="320" r="304" fill="#ece3c8"/>
+    <circle cx="320" cy="320" r="292" fill="#24402a"/>
+    <circle cx="320" cy="320" r="279" fill="none" stroke="#ece3c8" stroke-width="3" stroke-dasharray="70 7 24 7"/>
+
+    <g clip-path="url(#scene-clip)">
+      <!-- North Star and sky -->
+      <path fill="#ece3c8" d="M 320 84 Q 320 150 368 150 Q 320 150 320 216 Q 320 150 272 150 Q 320 150 320 84 Z"/>
+      <g fill="#ece3c8">
+        <circle cx="196" cy="150" r="5"/>
+        <circle cx="236" cy="104" r="4"/>
+        <circle cx="408" cy="110" r="4.5"/>
+        <circle cx="438" cy="186" r="5"/>
+        <circle cx="158" cy="214" r="3.5"/>
+        <circle cx="482" cy="232" r="3.5"/>
+        <circle cx="262" cy="206" r="3"/>
+        <circle cx="388" cy="230" r="3"/>
+      </g>
+
+      <!-- mountain: dark body, snow on the lit faces, ridge line to the right -->
+      <polygon fill="#1b3020" points="96,420 214,330 262,300 300,278 352,236 398,274 440,264 540,338 600,372 600,640 96,640"/>
+      <polygon fill="#ece3c8" points="352,236 318,262 334,268 300,296 342,284 330,318 372,272 386,290 398,274"/>
+      <polyline fill="none" stroke="#ece3c8" stroke-width="4" stroke-linejoin="round" points="214,330 262,300 300,278 352,236 398,274 440,264 540,338"/>
+
+      <!-- back row of pines in cream, front row dark -->
+      <g fill="#ece3c8">
+        <use href="#pine" transform="translate(104,452) scale(0.85)"/>
+        <use href="#pine" transform="translate(176,432) scale(1.2)"/>
+        <use href="#pine" transform="translate(252,462) scale(0.8)"/>
+        <use href="#pine" transform="translate(322,446) scale(1.0)"/>
+        <use href="#pine" transform="translate(394,466) scale(0.75)"/>
+        <use href="#pine" transform="translate(464,430) scale(1.25)"/>
+        <use href="#pine" transform="translate(540,456) scale(0.85)"/>
+      </g>
+      <g fill="#1b3020">
+        <use href="#pine" transform="translate(138,548) scale(0.8)"/>
+        <use href="#pine" transform="translate(214,558) scale(0.95)"/>
+        <use href="#pine" transform="translate(288,566) scale(0.75)"/>
+        <use href="#pine" transform="translate(358,556) scale(0.9)"/>
+        <use href="#pine" transform="translate(428,566) scale(0.75)"/>
+        <use href="#pine" transform="translate(504,550) scale(0.85)"/>
+        <rect x="40" y="590" width="560" height="60"/>
+      </g>
+    </g>
+  </g>
+</svg>

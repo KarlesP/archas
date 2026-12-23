@@ -1,0 +1,94 @@
+/* ARCHAS rustic palette, from the logo: forest green and cream.
+   GTK CSS has no :root custom properties, so colours are named here. */
+@define-color background #10160f;
+@define-color foreground #d8cfb4;
+@define-color bright-foreground #ece3c8;
+@define-color dim-foreground #6f7d68;
+@define-color accent #9dbb7f;
+@define-color alert #cf6a4c;
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: @background;
+  color: @foreground;
+}
+
+#custom-logo {
+  color: @accent;
+  font-size: 15px;
+  padding: 0 10px 0 14px;
+}
+
+#workspaces button {
+  color: @dim-foreground;
+  font-size: 7px;
+  min-width: 0;
+  /* the icon glyph is wider than its text cell and spills right, so the right side gets more room */
+  padding: 0 8px 0 4px;
+}
+
+#workspaces button.active {
+  color: @bright-foreground;
+}
+
+#workspaces button.urgent {
+  color: @alert;
+}
+
+#workspaces button:hover {
+  background: transparent;
+  box-shadow: none;
+  color: @accent;
+}
+
+#taskbar {
+  margin-left: 8px;
+}
+
+#taskbar button {
+  min-width: 0;
+  padding: 0 5px;
+  border-bottom: 2px solid transparent;
+}
+
+#taskbar button.active {
+  border-bottom-color: @bright-foreground;
+}
+
+#taskbar button:hover {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: @accent;
+}
+
+#clock {
+  color: @bright-foreground;
+}
+
+#tray,
+#language,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#custom-monitor,
+#battery {
+  padding: 0 9px;
+}
+
+#custom-power {
+  color: @accent;
+  padding: 0 14px 0 9px;
+}
+
+#network.disconnected,
+#battery.critical {
+  color: @alert;
+}

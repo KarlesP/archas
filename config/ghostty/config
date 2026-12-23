@@ -1,0 +1,40 @@
+# Terminal look adapted from Omarchy's Ghostty config (MIT).
+# Colours: ARCHAS rustic palette (forest green and cream, earthy accents).
+font-family = "JetBrainsMono Nerd Font"
+font-size = 10
+
+window-theme = ghostty
+window-padding-x = 14
+window-padding-y = 14
+confirm-close-surface = false
+resize-overlay = never
+gtk-toolbar-style = flat
+
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor,ssh-env
+
+background = 10160f
+foreground = d8cfb4
+cursor-color = ece3c8
+selection-background = 24402a
+selection-foreground = ece3c8
+palette = 0=#1b3020
+palette = 1=#cf6a4c
+palette = 2=#9dbb7f
+palette = 3=#d9a441
+palette = 4=#7fa3a0
+palette = 5=#b58a9c
+palette = 6=#86b5a1
+palette = 7=#d8cfb4
+palette = 8=#4a5c48
+palette = 9=#e0876a
+palette = 10=#b5d196
+palette = 11=#e8bd63
+palette = 12=#9bbdb9
+palette = 13=#cba5b5
+palette = 14=#a3cdbb
+palette = 15=#ece3c8
+
+# general slowness on Hyprland: https://github.com/ghostty-org/ghostty/discussions/3224
+async-backend = epoll

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <title>Walking bear silhouette filled with a night sky</title>
+  <path fill="#24283b" stroke="#7aa2f7" stroke-width="3" stroke-linejoin="round" d="M 38 208
+    C 38 198 46 190 58 186 C 64 174 72 166 82 162 C 80 150 90 144 98 151 C 104 154 106 160 106 166
+    C 120 140 142 116 170 118 C 202 120 232 124 254 140 C 278 158 286 186 282 216
+    L 286 264 L 250 264 L 246 234 C 228 240 206 240 190 236 L 186 264 L 150 264 L 146 232
+    L 142 264 L 108 264 L 106 228 C 92 232 80 230 70 226 C 54 224 40 218 38 208 Z"/>
+  <g fill="#c0caf5">
+    <path d="M 206 138 Q 206 154 222 154 Q 206 154 206 170 Q 206 154 190 154 Q 206 154 206 138 Z"/>
+    <circle cx="156" cy="152" r="3"/>
+    <circle cx="244" cy="176" r="3"/>
+    <circle cx="124" cy="184" r="2.5"/>
+    <circle cx="176" cy="200" r="2.5"/>
+    <circle cx="262" cy="206" r="2"/>
+    <circle cx="96" cy="200" r="2"/>
+    <circle cx="228" cy="212" r="2"/>
+    <circle cx="150" cy="134" r="2"/>
+  </g>
+</svg>

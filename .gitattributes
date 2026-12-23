@@ -1,0 +1,3 @@
+# Scripts and configs run on Linux: always LF, whatever the editing machine uses.
+* text=auto eol=lf
+*.png binary

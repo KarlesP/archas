@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <title>Ursa Major above a pine treeline</title>
+  <defs>
+    <g id="pine">
+      <polygon points="0,-60 14,-30 -14,-30"/>
+      <polygon points="0,-42 20,-6 -20,-6"/>
+      <polygon points="0,-22 26,22 -26,22"/>
+      <rect x="-3" y="22" width="6" height="40"/>
+    </g>
+  </defs>
+  <polyline points="34,92 86,76 130,90 174,106 184,156 258,166 270,110 174,106"
+            fill="none" stroke="#7aa2f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#c0caf5">
+    <circle cx="34" cy="92" r="5"/>
+    <circle cx="86" cy="76" r="6"/>
+    <circle cx="130" cy="90" r="5"/>
+    <circle cx="174" cy="106" r="4.5"/>
+    <circle cx="184" cy="156" r="5"/>
+    <circle cx="258" cy="166" r="6"/>
+    <circle cx="270" cy="110" r="7"/>
+  </g>
+  <g fill="#414868">
+    <use href="#pine" transform="translate(40,276) scale(0.8)"/>
+    <use href="#pine" transform="translate(78,266) scale(1.05)"/>
+    <use href="#pine" transform="translate(118,280) scale(0.75)"/>
+    <use href="#pine" transform="translate(156,262) scale(1.15)"/>
+    <use href="#pine" transform="translate(198,278) scale(0.85)"/>
+    <use href="#pine" transform="translate(238,264) scale(1.1)"/>
+    <use href="#pine" transform="translate(280,278) scale(0.8)"/>
+    <rect x="14" y="296" width="292" height="24"/>
+  </g>
+</svg>

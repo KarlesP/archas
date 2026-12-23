@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <title>Geometric wolf face, eyes as stars</title>
+  <g fill="none" stroke="#7aa2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="76,40 124,108 160,94 196,108 244,40 254,168 208,236 160,290 112,236 66,168"/>
+    <polyline points="124,108 160,176 196,108"/>
+    <polyline points="66,168 160,176 254,168"/>
+    <polyline points="112,236 160,176 208,236"/>
+    <polyline points="136,244 160,262 184,244"/>
+  </g>
+  <polygon points="150,266 170,266 160,280" fill="#7aa2f7"/>
+  <g fill="#c0caf5">
+    <path d="M 116 124 Q 116 142 134 142 Q 116 142 116 160 Q 116 142 98 142 Q 116 142 116 124 Z"/>
+    <path d="M 204 124 Q 204 142 222 142 Q 204 142 204 160 Q 204 142 186 142 Q 204 142 204 124 Z"/>
+  </g>
+</svg>
