@@ -17,7 +17,8 @@ check("colour scheme not loaded", vim.g.colors_name == "tokyonight-night")
 for _, keys in ipairs({ "<leader>n", "<leader>w", "<leader>W", "<leader>q" }) do
     check("key map missing: " .. keys, has_normal_map(keys))
 end
-for _, label in ipairs({ "save as", "exit" }) do
+check("reminder line still carries removed hints", vim.o.tabline:find("save", 1, true) == nil)
+for _, label in ipairs({ "exit", "all keys" }) do
     check("reminder line lacks: " .. label, vim.o.tabline:find(label, 1, true) ~= nil)
 end
 

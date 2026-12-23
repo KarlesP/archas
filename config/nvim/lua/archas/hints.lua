@@ -2,19 +2,11 @@
 local M = {}
 
 -- The strip takes the place of the tab bar, so the tab number is shown at its right end.
--- Every key in it follows the leader key, Space; "Space +" is written once to keep the line short.
+-- It shows only how to leave and where the full list is. Both keys follow the leader key, Space.
 local STRIP_HINTS = {
-    { "n", "new" },
-    { "p f", "open" },
-    { "w", "save" },
-    { "W", "save as" },
     { "q", "exit" },
-    { "?", "keys" },
-    { "p v", "browse" },
-    { "p s", "search" },
-    { "p n", "project" },
+    { "?", "all keys" },
 }
-local PINNED_HINTS = 6
 
 local KEY_SECTIONS = {
     { "Files", {
@@ -62,10 +54,8 @@ local KEY_SECTIONS = {
 
 local function strip_line()
     local parts = { "%#TabLine# Space + " }
-    for index, hint in ipairs(STRIP_HINTS) do
+    for _, hint in ipairs(STRIP_HINTS) do
         table.insert(parts, "%#TabLineSel# " .. hint[1] .. " %#TabLine# " .. hint[2] .. " ")
-        -- "%<": in a narrow window, cut the line here, so the file hints and "?" are the last to go
-        if index == PINNED_HINTS then table.insert(parts, "%<") end
     end
     return table.concat(parts) .. "%#TabLineFill#%=%#TabLine# tab %{tabpagenr()}/%{tabpagenr('$')} "
 end
