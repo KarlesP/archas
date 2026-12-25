@@ -76,10 +76,16 @@ Not covered by the script: Secure Boot (enrol keys yourself with `sbctl`), USB d
 | Super + F | Fullscreen |
 | Super + T | Switch a window between floating and tiled |
 | Super + left drag, Super + right drag | Move, resize a window |
-| Alt + Tab | Next window |
+| Super + M | Minimize the window; its taskbar icon stays, click it to bring the window back |
+| Super + Shift + M | Bring back the last minimized window |
+| Alt + Tab | Next window, minimized ones included |
+| Super + Ctrl + arrows | Snap the window to a half; two arrows for a quarter |
+| Super + Ctrl + Return | Fill the screen, bar stays visible |
+| Super + drag to a screen edge | Snap the window to that zone |
 | Super + 1..0 | Workspace; with Shift, move the window there |
 | Super + Escape | System menu: lock, log out, restart, update and restart, shut down |
 | Super + Ctrl + L | Lock |
+| Ctrl + Shift + Escape | Task manager (Mission Center) |
 | Super + Shift + S | Screenshot a region to the clipboard |
 | Alt + Shift | Switch keyboard layout (us, gr) |
 

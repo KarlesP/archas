@@ -23,7 +23,7 @@ readonly KERNEL_HARDENING_PARAMS=(
 )
 
 readonly DESKTOP_PACKAGES=(
-  hyprland waybar ghostty fuzzel mako hyprlock hypridle
+  hyprland waybar ghostty fuzzel mako hyprlock hypridle hyprpaper mission-center
   greetd greetd-tuigreet
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent
   pipewire pipewire-pulse wireplumber

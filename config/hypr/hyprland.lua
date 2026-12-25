@@ -14,6 +14,8 @@ hl.monitor({
     scale    = "auto",
 })
 
+pcall(require, "monitors") -- per-monitor layout, written by nwg-displays; absent until it is run
+
 local terminal  = "ghostty"
 local menu      = "fuzzel"
 local browser   = "zen-browser"
@@ -23,6 +25,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
@@ -86,9 +89,22 @@ hl.window_rule({
     match = { class = ".*" },
     float = true,
     center = true,
-    -- keep a new window clear of the bar when the app asks for more than the screen
-    max_size = "monitor_w*0.9 monitor_h*0.85",
 })
+
+-- Keep a new window clear of the bar when the app asks for more than the screen.
+-- Done once on open: as a max_size rule it was re-applied on every title change
+-- and shrank windows that had been resized or snapped.
+hl.on("window.open", function(win)
+    local m = win and win.monitor
+    if not m or not win.floating or (win.fullscreen or 0) ~= 0 then return end
+    local mw, mh = m.width / m.scale, m.height / m.scale
+    if m.transform % 2 == 1 then mw, mh = mh, mw end
+    local w, h = math.min(win.size.x, math.floor(mw * 0.9)), math.min(win.size.y, math.floor(mh * 0.85))
+    if w == win.size.x and h == win.size.y then return end
+    local sel = "address:" .. win.address
+    hl.dispatch(hl.dsp.window.resize({ x = w, y = h, window = sel }))
+    hl.dispatch(hl.dsp.window.move({ x = math.floor(m.x + (mw - w) / 2), y = math.floor(m.y + (mh - h) / 2), window = sel }))
+end)
 
 local mainMod = "SUPER"
 
@@ -101,6 +117,7 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
 
 -- System
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd(powerMenu))
+hl.bind("CTRL + SHIFT + Escape",   hl.dsp.exec_cmd("missioncenter"))
 hl.bind(mainMod .. " + CTRL + L",  hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
@@ -111,11 +128,69 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
-hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }))
--- second bind on the same keys: raise the window just cycled to, or it stays hidden behind others
-hl.bind("ALT + Tab",         hl.dsp.window.bring_to_top())
-hl.bind("ALT + SHIFT + Tab", hl.dsp.window.bring_to_top())
+-- Minimize, Windows-style: the window is parked on a hidden special workspace and
+-- its taskbar icon stays. Clicking the icon, or Super + Shift + M, brings it back.
+local minimizedWorkspace = "special:minimized"
+
+local function minimize(win)
+    hl.dispatch(hl.dsp.window.move({ workspace = minimizedWorkspace, follow = false, window = "address:" .. win.address }))
+end
+
+local function restore(win)
+    local sel = "address:" .. win.address
+    hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace().id, window = sel }))
+    hl.dispatch(hl.dsp.focus({ window = sel }))
+    hl.dispatch(hl.dsp.window.bring_to_top())
+end
+
+hl.bind(mainMod .. " + M", function()
+    local win = hl.get_active_window()
+    if win then minimize(win) end
+end)
+hl.bind(mainMod .. " + SHIFT + M", function()
+    local parked = hl.get_workspace_windows(minimizedWorkspace)
+    if #parked > 0 then restore(parked[#parked]) end
+end)
+-- Alt + Tab: cycle this workspace's windows plus the minimized ones. A minimized window
+-- is shown while passing over it and parked again on the next Tab; releasing Alt keeps
+-- the one you stopped on.
+local peekedAddress = nil
+
+local function cycleWindows(step)
+    local workspace = hl.get_active_workspace()
+    local active = hl.get_active_window()
+    local candidates = {}
+    for _, win in ipairs(hl.get_windows()) do
+        local ws = win.mapped and win.workspace
+        if ws and (ws.name == minimizedWorkspace or ws.id == workspace.id) then candidates[#candidates + 1] = win end
+    end
+    if #candidates == 0 then return end
+    -- fixed order, so parking and restoring never reshuffles the cycle
+    table.sort(candidates, function(a, b) return a.address < b.address end)
+    local activeIndex = 0
+    for i, win in ipairs(candidates) do
+        if active and win.address == active.address then activeIndex = i end
+    end
+    local target = candidates[(activeIndex - 1 + step) % #candidates + 1]
+    if active and target.address == active.address then return end
+    local targetWasMinimized = target.workspace.name == minimizedWorkspace
+    if active and active.address == peekedAddress then minimize(active) end
+    peekedAddress = targetWasMinimized and target.address or nil
+    restore(target)
+end
+
+hl.bind("ALT + Tab",         function() cycleWindows(1) end)
+hl.bind("ALT + SHIFT + Tab", function() cycleWindows(-1) end)
+hl.bind("ALT + Alt_L",       function() peekedAddress = nil end, { release = true, non_consuming = true })
+
+-- taskbar click on the focused window asks to minimize it
+hl.on("window.minimize", function(win, wantsMinimized)
+    if win and wantsMinimized then minimize(win) end
+end)
+-- taskbar click on a minimized window focuses it: pull it back to the current workspace
+hl.on("window.active", function(win)
+    if win and win.workspace and win.workspace.name == minimizedWorkspace then restore(win) end
+end)
 
 for key, direction in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ direction = direction }))
@@ -133,3 +208,6 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "m-1" }))
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Snap windows to zones: Super + drag to an edge, or Super + Ctrl + arrows
+require("zones").setup(mainMod)
