@@ -4,7 +4,26 @@
 
 # ARCHAS
 
-A light, hardened Arch Linux desktop set up by one script. It turns a minimal Arch install into a Hyprland desktop with a developer toolchain, a security baseline and its own boot splash, in forest green and cream.
+An Arch Linux flavour for people who have spent years on Windows as power users. One script turns a minimal Arch install into a light, hardened Hyprland desktop that behaves the way those hands expect: floating windows, a taskbar, minimize, Alt + Tab, snap zones and a task manager on Ctrl + Shift + Escape. It comes with a developer toolchain, a security baseline and its own boot splash, in forest green and cream.
+
+## Coming from Windows
+
+| On Windows | Here |
+|---|---|
+| Windows overlap and float | The same. Every window opens floating; Super + T tiles one |
+| Taskbar with open windows | Icons in the top bar. Click focuses or restores, click on the focused window minimizes, middle click closes |
+| Minimize | Super + M, or a click on the window's taskbar icon |
+| Alt + Tab | Cycles every window on the workspace, minimized ones included |
+| Double-click the title bar to maximize | Fills the screen below the bar; again restores the old size |
+| Snap, PowerToys FancyZones | Super + drag to an edge or corner, or Super + Ctrl + arrows, for halves and quarters |
+| Click a window to focus it | The same. Hovering only scrolls |
+| Fullscreen video with another window on top | The other window stays on top until you switch back to the video |
+| Ctrl + Shift + Escape | Task manager (Mission Center) |
+| Start menu search | Super + Space, type the app's name, Enter |
+| Win + L | Super + Ctrl + L |
+| "What was that shortcut?" | The keyboard icon in the bar lists every shortcut, searchable |
+
+How each of these is built, and why, is described in [`config/hypr/README.md`](config/hypr/README.md).
 
 ## Install
 
@@ -60,7 +79,7 @@ Install Arch with `archinstall` and these choices. Disk encryption can only be c
 - DNS over TLS when the server supports it; LLMNR and mDNS off.
 - SSH server not enabled. If you enable it: keys only, no root login.
 - Root password login locked; administration goes through `sudo`.
-- Screen locks after 5 minutes idle and before sleep.
+- Screen locks after 1 hour idle and before sleep. The machine never sleeps by itself; Sleep is in the system menu.
 - btrfs snapshot before and after every package transaction.
 
 Not covered by the script: Secure Boot (enrol keys yourself with `sbctl`), USB device control, and kernel lockdown, which breaks unsigned NVIDIA modules.
@@ -81,13 +100,17 @@ Not covered by the script: Secure Boot (enrol keys yourself with `sbctl`), USB d
 | Alt + Tab | Next window, minimized ones included |
 | Super + Ctrl + arrows | Snap the window to a half; two arrows for a quarter |
 | Super + Ctrl + Return | Fill the screen, bar stays visible |
+| Double-click the title bar | Fill the screen; again restores the old size |
 | Super + drag to a screen edge | Snap the window to that zone |
 | Super + 1..0 | Workspace; with Shift, move the window there |
-| Super + Escape | System menu: lock, log out, restart, update and restart, shut down |
+| Super + Escape | System menu: lock, sleep, log out, restart, update and restart, shut down |
 | Super + Ctrl + L | Lock |
 | Ctrl + Shift + Escape | Task manager (Mission Center) |
 | Super + Shift + S | Screenshot a region to the clipboard |
 | Alt + Shift | Switch keyboard layout (us, gr) |
+| Volume keys or knob | Volume in 1% steps, mute; a popup shows the level |
+
+The keyboard icon in the bar shows the full list, including the browser's and the terminal's keys. It reads `config/hypr/shortcuts.txt`.
 
 ## Neovim
 
@@ -142,13 +165,22 @@ boot.sh            one-line entry point: clone, then run install.sh
 install.sh         the installer
 bin/               commands installed to /usr/local/bin
 config/            copied to ~/.config (never over a file you already have)
-default/etc/       system files installed under /etc
+default/           system files, described in default/README.md
+default/etc/       installed under /etc
 default/plymouth/  boot splash theme
 docs/              screen mock-up and logo sketches
 logo.png           the logo
 ```
 
 To change the look, edit the files in `config/`. The colours are listed at the top of `config/waybar/style.css`.
+
+The config files carry no comments. Each folder has a README that describes its files and the reasons behind them:
+
+- [`config/hypr/README.md`](config/hypr/README.md): window behaviour, snap zones, idle, system menu, shortcut list
+- [`config/waybar/README.md`](config/waybar/README.md): the bar and its colours
+- [`config/ghostty/README.md`](config/ghostty/README.md): the terminal
+- [`config/nvim/README.md`](config/nvim/README.md): Neovim
+- [`default/README.md`](default/README.md): hardening files and the boot splash
 
 ## Credits
 

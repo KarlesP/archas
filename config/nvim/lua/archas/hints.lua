@@ -1,8 +1,5 @@
--- Key reminders: a one-line strip at the top, and the full list in a pop-up (Space ?).
 local M = {}
 
--- The strip takes the place of the tab bar, so the tab number is shown at its right end.
--- It shows only how to leave and where the full list is. Both keys follow the leader key, Space.
 local STRIP_HINTS = {
     { "q", "exit" },
     { "?", "all keys" },
@@ -70,7 +67,6 @@ local function widest_key()
     return width
 end
 
---- The pop-up's text, one string per line.
 function M.key_list_lines()
     local key_width = widest_key()
     local lines = {}
@@ -92,7 +88,6 @@ local function widest_line(lines)
     return width
 end
 
---- Opens the key list in a floating window. q or Esc closes it. Returns the window id.
 function M.show_keys()
     local lines = M.key_list_lines()
     local buffer = vim.api.nvim_create_buf(false, true)
@@ -100,7 +95,6 @@ function M.show_keys()
     vim.bo[buffer].modifiable = false
     vim.bo[buffer].bufhidden = "wipe"
 
-    -- a list taller than the screen scrolls inside the window
     local height = math.min(#lines, vim.o.lines - 4)
     local width = math.min(widest_line(lines), vim.o.columns - 4)
     local window = vim.api.nvim_open_win(buffer, true, {

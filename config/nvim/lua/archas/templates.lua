@@ -1,15 +1,10 @@
--- File templates: a new file is filled from templates/skeleton.<extension> when one exists.
--- Add a template by dropping a file there; no code change needed.
--- Placeholders: {{name}} is the file name without extension, {{date}} is today.
 local M = {}
 
 local TEMPLATE_DIR = vim.fn.stdpath("config") .. "/templates"
 
---- Replaces the placeholders in template lines.
 function M.fill_placeholders(lines, file_stem, date)
     local filled = {}
     for index, line in ipairs(lines) do
-        -- function replacements: a "%" in the file name must not be read as a pattern reference
         filled[index] = line
             :gsub("{{name}}", function() return file_stem end)
             :gsub("{{date}}", function() return date end)

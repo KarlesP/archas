@@ -1,0 +1,50 @@
+Apps       Super + Return  or  Super + E        Open a terminal
+Apps       Super + Space  or  Super + D         Open an installed app: type its name, Enter
+Apps       Super + Shift + B                    Open the browser (Zen)
+Apps       Ctrl + Shift + Escape                Task manager (Mission Center)
+System     Super + Escape                       System menu: lock, sleep, log out, restart, shut down
+System     Super + Ctrl + L                     Lock the screen
+System     Super + Shift + E                    Log out
+System     Super + Shift + S                    Screenshot a region to the clipboard
+System     Alt + Shift                          Switch keyboard layout (us / gr)
+Audio      Knob turn                            Volume up / down by 1%
+Audio      Knob press                           Mute / unmute
+Windows    Super + W  or  Super + Q             Close the window
+Windows    Super + F                            Fullscreen on / off
+Windows    Super + T                            Tiled / floating
+Windows    Super + J                            Flip the split direction of tiled windows
+Windows    Double-click the title bar           Fill the screen; again restores the old size
+Windows    Super + M                            Minimize
+Windows    Super + Shift + M                    Restore the last minimized window
+Windows    Alt + Tab  /  Alt + Shift + Tab      Next / previous window (includes minimized)
+Windows    Super + arrow                        Focus the window in that direction
+Windows    Super + Shift + arrow                Swap with the window in that direction
+Windows    Super + left mouse drag              Move the window
+Windows    Super + right mouse drag             Resize the window
+Snap       Super + Ctrl + arrow                 Snap to a half; two arrows in a row for a quarter
+Snap       Super + Ctrl + Return                Fill the screen, bar stays visible
+Snap       Super + drag to an edge or corner    Snap to that half or quarter
+Workspace  Super + 1..9, 0                      Go to workspace 1..10
+Workspace  Super + Shift + 1..9, 0              Move the window to workspace 1..10
+Workspace  Super + Tab  /  Super + Shift + Tab  Next / previous workspace
+Zen        Ctrl + L                             Go to the address bar (type a URL or search)
+Zen        Ctrl + T                             New tab
+Zen        Ctrl + W                             Close the tab
+Zen        Ctrl + Shift + T                     Reopen the last closed tab
+Zen        Ctrl + Tab  /  Ctrl + Shift + Tab    Next / previous tab
+Zen        Ctrl + 1..8  /  Ctrl + 9             Jump to tab 1..8 / last tab
+Zen        Alt + Left  /  Alt + Right           Back / forward one page
+Zen        Ctrl + R                             Reload the page
+Zen        Ctrl + F                             Find in the page
+Zen        Ctrl + N  /  Ctrl + Shift + P        New window / new private window
+Zen        Ctrl + D                             Bookmark the page
+Zen        Ctrl + H                             History
+Zen        Ctrl + Plus  /  Ctrl + Minus         Zoom in / out
+Terminal   Ctrl + Shift + C  /  Ctrl + Shift + V  Copy / paste
+Terminal   Ctrl + Shift + T                     New tab
+Terminal   Ctrl + Tab  /  Ctrl + Shift + Tab    Next / previous tab
+Terminal   Ctrl + Shift + N                     New terminal window
+Terminal   Ctrl + Shift + O  /  Ctrl + Shift + E  Split right / split down
+Terminal   Ctrl + Alt + arrow                   Move between splits
+Terminal   Ctrl + Plus  /  Ctrl + Minus         Bigger / smaller text
+Terminal   Ctrl + Enter                         Fullscreen on / off

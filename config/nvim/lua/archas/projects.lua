@@ -1,5 +1,3 @@
--- Project generators: <leader>pn picks a cookiecutter template from cookiecutters/
--- and creates a new project from it. Add one by dropping a cookiecutter folder there.
 local COOKIECUTTER_DIR = vim.fn.stdpath("config") .. "/cookiecutters"
 
 local function template_names()
@@ -13,12 +11,11 @@ end
 
 local function run_cookiecutter(template_name, target_dir)
     vim.cmd("botright new")
-    -- argument list, not a shell string: the folder name is typed by the user
     vim.fn.jobstart(
         { "cookiecutter", COOKIECUTTER_DIR .. "/" .. template_name, "--output-dir", target_dir },
         { term = true }
     )
-    vim.cmd.startinsert() -- cookiecutter asks its questions in this window
+    vim.cmd.startinsert()
 end
 
 local function ask_target_dir(template_name)

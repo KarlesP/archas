@@ -1,5 +1,3 @@
-# Terminal look adapted from Omarchy's Ghostty config (MIT).
-# Colours: ARCHAS rustic palette (forest green and cream, earthy accents).
 font-family = "JetBrainsMono Nerd Font"
 font-size = 10
 
@@ -36,5 +34,4 @@ palette = 13=#cba5b5
 palette = 14=#a3cdbb
 palette = 15=#ece3c8
 
-# general slowness on Hyprland: https://github.com/ghostty-org/ghostty/discussions/3224
 async-backend = epoll
