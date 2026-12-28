@@ -1,4 +1,3 @@
--- Self-check for the config. Run: nvim --headless -c "luafile ~/.config/nvim/tests/check.lua" -c "qa!"
 local failures = {}
 
 local function check(description, passed)
@@ -22,7 +21,6 @@ for _, label in ipairs({ "exit", "all keys" }) do
     check("reminder line lacks: " .. label, vim.o.tabline:find(label, 1, true) ~= nil)
 end
 
--- key list pop-up
 local hints = require("archas.hints")
 check("key map missing: <leader>?", has_normal_map("<leader>?"))
 local key_list = table.concat(hints.key_list_lines(), "\n")
@@ -35,11 +33,10 @@ check("key list did not open a floating window", vim.api.nvim_win_get_config(key
 vim.api.nvim_feedkeys("q", "mx", false)
 check("q did not close the key list", #vim.api.nvim_list_wins() == windows_before)
 
--- save, then save as, write real files
 local saved = vim.fn.tempname() .. ".txt"
 vim.cmd.edit(saved)
 vim.api.nvim_buf_set_lines(0, 0, -1, false, { "kept" })
-vim.api.nvim_feedkeys(vim.keycode("<Space>w"), "mx", false) -- m: use key maps, x: run now
+vim.api.nvim_feedkeys(vim.keycode("<Space>w"), "mx", false)
 check("<leader>w did not write the file", vim.fn.readfile(saved)[1] == "kept")
 local copy = vim.fn.tempname() .. "-copy.txt"
 vim.cmd.saveas(vim.fn.fnameescape(copy))

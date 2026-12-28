@@ -1,5 +1,3 @@
--- Language servers, using Neovim's built-in client. The servers themselves are
--- installed by install.sh; one that is missing is skipped without an error.
 local servers = {
     lua_ls = {
         cmd = { "lua-language-server" },
@@ -53,7 +51,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
         end
 
-        -- Built in already: K hover, grn rename, gra code action, grr references, gri implementation.
         local function map(keys, action, description)
             vim.keymap.set("n", keys, action, { buffer = event.buf, desc = description })
         end

@@ -9,7 +9,6 @@ vim.opt.smartindent = true
 
 vim.opt.wrap = false
 
--- persistent undo instead of swap and backup files
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undofile = true
@@ -23,5 +22,4 @@ vim.opt.signcolumn = "yes"
 vim.opt.updatetime = 50
 vim.opt.colorcolumn = "80"
 
--- no file browser banner in the built-in explorer (<leader>pv)
 vim.g.netrw_banner = 0

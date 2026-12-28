@@ -1,4 +1,3 @@
--- ARCHAS rustic palette, same values as the bar, terminal and menu.
 vim.cmd.highlight("clear")
 vim.g.colors_name = "archas"
 vim.o.background = "dark"

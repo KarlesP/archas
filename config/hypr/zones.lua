@@ -1,17 +1,13 @@
--- Snap windows to zones, like Windows Snap / PowerToys FancyZones.
---   Super + drag to a screen edge or corner, then let go
---   Super + Ctrl + arrows   halves; combine two for a quarter (left, then up)
---   Super + Ctrl + Return   fill the screen (keeps the bar visible)
 local M = {}
 
-local GAP    = 10  -- space around and between zones
-local BORDER = 2   -- same as general.border_size
-local EDGE   = 30  -- how close to an edge the pointer must be when you let go
-local CORNER = 200 -- how close to a corner counts as a quarter
-local PORTRAIT_TOP = 1 / 3 -- height of the top zone on a portrait screen; the bottom gets the rest
+local GAP    = 0
+local BORDER = 2
+local EDGE   = 30
+local CORNER = 200
+local PORTRAIT_TOP = 1 / 3
 
--- zone = { column, row }: "L"/"R"/"" and "T"/"B"/"" ("" means the full length)
-local last = {} -- window address -> zone, so arrows can be combined
+local last = {}
+local unfilled = {}
 
 local function area(m)
     local w, h = m.width / m.scale, m.height / m.scale
@@ -22,7 +18,6 @@ local function area(m)
     return m.x + left, m.y + top, w - left - right, h - top - bottom
 end
 
--- share = how much of the length the first zone takes
 local function span(start, length, side, first, second, share)
     start, length = start + GAP, length - 2 * GAP
     local one = (length - GAP) * share
@@ -41,9 +36,9 @@ function M.snap(win, mon, col, row)
     hl.dispatch(hl.dsp.window.resize({ x = w, y = h, window = sel }))
     hl.dispatch(hl.dsp.window.move({ x = x, y = y, window = sel }))
     last[win.address] = { col, row }
+    return x, y
 end
 
--- Opposite arrow undoes that side when the other side is set, otherwise flips it.
 local function combine(old, new, other)
     if old ~= "" and old ~= new and other ~= "" then return "" end
     return new
@@ -61,16 +56,27 @@ end
 
 function M.fill(win)
     win = win or hl.get_active_window()
-    if win then M.snap(win, win.monitor, "", "") end
+    if not win then return end
+    local before = { x = win.at.x, y = win.at.y, w = win.size.x, h = win.size.y }
+    local x, y = M.snap(win, win.monitor, "", "")
+    if x and (before.x ~= x or before.y ~= y) then unfilled[win.address] = { before = before, x = x, y = y } end
 end
 
--- Which zone is the pointer asking for? nil = none, leave the window where it was dropped.
+function M.toggle_fill(win)
+    local saved = unfilled[win.address]
+    if not saved or win.at.x ~= saved.x or win.at.y ~= saved.y then return M.fill(win) end
+    unfilled[win.address], last[win.address] = nil, nil
+    local sel = "address:" .. win.address
+    hl.dispatch(hl.dsp.window.resize({ x = saved.before.w, y = saved.before.h, window = sel }))
+    hl.dispatch(hl.dsp.window.move({ x = saved.before.x, y = saved.before.y, window = sel }))
+end
+
 function M.zone_at(mon, px, py)
     local ax, ay, aw, ah = area(mon)
     local l, r, t, b = px - ax, ax + aw - px, py - ay, ay + ah - py
     if math.min(l, r, t, b) > EDGE then return nil end
     local col = (l <= CORNER and "L") or (r <= CORNER and "R") or ""
-    if ah > aw then -- portrait screen: small top zone, big bottom zone, two columns in the corners
+    if ah > aw then
         if t > CORNER and b > CORNER then col = "" end
         return col, (t < ah * PORTRAIT_TOP) and "T" or "B"
     end
@@ -78,7 +84,7 @@ function M.zone_at(mon, px, py)
     if col ~= "" and row ~= "" then return col, row end
     if l <= EDGE then return "L", "" end
     if r <= EDGE then return "R", "" end
-    if t <= EDGE then return "", "" end -- top edge fills the screen
+    if t <= EDGE then return "", "" end
     return "", "B"
 end
 
@@ -88,13 +94,12 @@ local function drag_end()
     local from, to = pressed, hl.get_cursor_pos()
     pressed = nil
     if not from or not to then return end
-    if math.abs(to.x - from.x) + math.abs(to.y - from.y) < 40 then return end -- a click, not a drag
+    if math.abs(to.x - from.x) + math.abs(to.y - from.y) < 40 then return end
     local win, mon = hl.get_active_window(), hl.get_monitor_at_cursor()
     if not win or not mon or not win.floating then return end
     last[win.address] = nil
     local col, row = M.zone_at(mon, to.x, to.y)
     if not col then return end
-    -- wait for Hyprland to finish its own drag first
     hl.timer(function() M.snap(win, mon, col, row) end, { timeout = 30, type = "oneshot" })
 end
 

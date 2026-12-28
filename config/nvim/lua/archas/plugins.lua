@@ -1,5 +1,3 @@
--- Plugins, managed by lazy.nvim. Versions are pinned in lazy-lock.json:
--- ":Lazy restore" installs exactly those, ":Lazy update" moves them forward.
 local lazy_path = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not vim.uv.fs_stat(lazy_path) then
@@ -42,14 +40,13 @@ require("lazy").setup({
     {
         "folke/tokyonight.nvim",
         lazy = false,
-        priority = 1000, -- before the other plugins, so they pick up its colours
+        priority = 1000,
         config = function()
             vim.cmd.colorscheme("tokyonight-night")
         end,
     },
     {
         "nvim-telescope/telescope.nvim",
-        -- devicons: file-type icons, drawn with the terminal's Nerd Font
         dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
         config = setup_telescope,
     },
@@ -68,7 +65,6 @@ require("lazy").setup({
     },
     { "ThePrimeagen/vim-be-good", cmd = "VimBeGood" },
 }, {
-    -- no background update checks: plugins change only when asked to
     checker = { enabled = false },
     change_detection = { notify = false },
 })

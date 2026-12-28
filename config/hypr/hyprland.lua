@@ -1,7 +1,4 @@
--- Desktop config. Look-and-feel values, animation curves and the hotkey scheme
--- are adapted from Omarchy (https://github.com/omacom/omarchy, MIT licence).
--- Colours: ARCHAS rustic palette, from the logo (forest green and cream).
-require("gpu") -- machine-specific, written by install.sh
+require("gpu")
 
 local accent     = "rgb(ece3c8)"
 local muted      = "rgb(24402a)"
@@ -14,7 +11,7 @@ hl.monitor({
     scale    = "auto",
 })
 
-pcall(require, "monitors") -- per-monitor layout, written by nwg-displays; absent until it is run
+pcall(require, "monitors")
 
 local terminal  = "ghostty"
 local menu      = "fuzzel"
@@ -55,14 +52,13 @@ hl.config({
     input = {
         kb_layout    = "us,gr",
         kb_options   = "grp:alt_shift_toggle",
-        follow_mouse = 1,
+        follow_mouse = 2,
     },
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
-        disable_splash_rendering = true, -- no seasonal line on the empty desktop
+        disable_splash_rendering = true,
         background_color        = background,
-        -- wake the screen after hypridle turned it off
         key_press_enables_dpms  = true,
         mouse_move_enables_dpms = true,
     },
@@ -83,7 +79,6 @@ hl.animation({ leaf = "fadeOut",    enabled = true, speed = 1.17, bezier = "almo
 hl.animation({ leaf = "fade",       enabled = true, speed = 2.42, bezier = "quick" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
--- Windows-style: every window opens floating and can overlap. Super + T tiles one.
 hl.window_rule({
     name  = "float-all",
     match = { class = ".*" },
@@ -91,9 +86,6 @@ hl.window_rule({
     center = true,
 })
 
--- Keep a new window clear of the bar when the app asks for more than the screen.
--- Done once on open: as a max_size rule it was re-applied on every title change
--- and shrank windows that had been resized or snapped.
 hl.on("window.open", function(win)
     local m = win and win.monitor
     if not m or not win.floating or (win.fullscreen or 0) ~= 0 then return end
@@ -108,28 +100,28 @@ end)
 
 local mainMod = "SUPER"
 
--- Launchers
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Space",  hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + D",      hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
 
--- System
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd(powerMenu))
 hl.bind("CTRL + SHIFT + Escape",   hl.dsp.exec_cmd("missioncenter"))
 hl.bind(mainMod .. " + CTRL + L",  hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 
--- Windows
+local volumePopup = [[; v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@); p=$(echo "$v" | awk '{printf "%d", $2 * 100 + 0.5}'); case "$v" in *MUTED*) t="Muted";; *) t="Volume $p%";; esac; notify-send -t 1200 -h string:x-canonical-private-synchronous:volume -h int:value:$p "$t"]]
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+" .. volumePopup), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-" .. volumePopup),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" .. volumePopup),     { locked = true })
+
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
--- Minimize, Windows-style: the window is parked on a hidden special workspace and
--- its taskbar icon stays. Clicking the icon, or Super + Shift + M, brings it back.
 local minimizedWorkspace = "special:minimized"
 
 local function minimize(win)
@@ -151,9 +143,6 @@ hl.bind(mainMod .. " + SHIFT + M", function()
     local parked = hl.get_workspace_windows(minimizedWorkspace)
     if #parked > 0 then restore(parked[#parked]) end
 end)
--- Alt + Tab: cycle this workspace's windows plus the minimized ones. A minimized window
--- is shown while passing over it and parked again on the next Tab; releasing Alt keeps
--- the one you stopped on.
 local peekedAddress = nil
 
 local function cycleWindows(step)
@@ -165,7 +154,6 @@ local function cycleWindows(step)
         if ws and (ws.name == minimizedWorkspace or ws.id == workspace.id) then candidates[#candidates + 1] = win end
     end
     if #candidates == 0 then return end
-    -- fixed order, so parking and restoring never reshuffles the cycle
     table.sort(candidates, function(a, b) return a.address < b.address end)
     local activeIndex = 0
     for i, win in ipairs(candidates) do
@@ -183,11 +171,9 @@ hl.bind("ALT + Tab",         function() cycleWindows(1) end)
 hl.bind("ALT + SHIFT + Tab", function() cycleWindows(-1) end)
 hl.bind("ALT + Alt_L",       function() peekedAddress = nil end, { release = true, non_consuming = true })
 
--- taskbar click on the focused window asks to minimize it
 hl.on("window.minimize", function(win, wantsMinimized)
     if win and wantsMinimized then minimize(win) end
 end)
--- taskbar click on a minimized window focuses it: pull it back to the current workspace
 hl.on("window.active", function(win)
     if win and win.workspace and win.workspace.name == minimizedWorkspace then restore(win) end
 end)
@@ -197,7 +183,15 @@ for key, direction in pairs({ left = "l", right = "r", up = "u", down = "d" }) d
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.swap({ direction = direction }))
 end
 
--- Workspaces: 1..9, and 0 for workspace 10
+hl.on("window.active", function(win)
+    if not win or (win.fullscreen or 0) == 0 or not win.workspace then return end
+    for _, other in ipairs(hl.get_workspace_windows(win.workspace.id)) do
+        if other.address ~= win.address and other.allowed_over_fullscreen then
+            hl.dispatch(hl.dsp.window.alter_zorder({ mode = "bottom", window = "address:" .. other.address }))
+        end
+    end
+end)
+
 for i = 1, 10 do
     local key = i % 10
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
@@ -209,5 +203,16 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Snap windows to zones: Super + drag to an edge, or Super + Ctrl + arrows
-require("zones").setup(mainMod)
+local zones = require("zones")
+zones.setup(mainMod)
+
+hl.on("window.fullscreen", function(win)
+    if not win or win.fullscreen ~= 1 then return end
+    local address = win.address
+    hl.dispatch(hl.dsp.window.fullscreen_state({ internal = 0, client = 0, window = "address:" .. address }))
+    hl.timer(function()
+        for _, current in ipairs(hl.get_windows()) do
+            if current.address == address then zones.toggle_fill(current) end
+        end
+    end, { timeout = 30, type = "oneshot" })
+end)
